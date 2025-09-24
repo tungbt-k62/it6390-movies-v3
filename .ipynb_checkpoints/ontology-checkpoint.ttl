@@ -1,0 +1,16 @@
+@prefix ex:      <https://lod.example.org/> .
+@prefix schema:  <https://schema.org/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+
+ex: a dcterms:Dataset ;
+  dcterms:title "LOD Movies (MovieLens + IMDb + Wikidata)" ;
+  dcterms:creator "Your Name / University" ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:description "RDF dataset constructed from MovieLens & IMDb, linked to Wikidata via owl:sameAs (P345)." ;
+  prov:wasGeneratedBy ex:etl .
+
+ex:etl a prov:Activity ;
+  dcterms:description "ETL scripts converting CSV/TSV to RDF and loading to Fuseki." .

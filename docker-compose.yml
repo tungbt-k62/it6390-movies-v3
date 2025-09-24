@@ -1,0 +1,36 @@
+services:
+  fuseki:
+    image: stain/jena-fuseki:latest
+    container_name: fuseki
+    environment:
+      - FUSEKI_DATASET_1=movies
+      - FUSEKI_ARGS=--config=/fuseki/config.ttl
+      - ADMIN_PASSWORD=admin123
+      - FUSEKI_JAVAOPTS=-Xms1g -Xmx4g
+    ports:
+      - "3030:3030"
+    volumes:
+      - ./fuseki/config.ttl:/fuseki/config.ttl
+      - ./_data_cache:/data
+
+  etl:
+    image: python:3.11-slim
+    container_name: etl
+    depends_on:
+      - fuseki
+    working_dir: /app
+    environment:
+      - FUSEKI_UPDATE=http://fuseki:3030/movies/update
+      - FUSEKI_DATA=http://fuseki:3030/movies/data
+      - FUSEKI_SPARQL=http://fuseki:3030/movies/sparql
+      - ADMIN_PASSWORD=admin123
+      - FUSEKI_USER=admin
+      - FUSEKI_PASSWORD=admin123
+      - EX_BASE=https://lod.example.org/
+      - WIKIDATA_SPARQL=https://query.wikidata.org/sparql
+       # ml-latest-small | ml-latest | ml-25m | ml-32m | ml-20m | ml-10m
+      - MOVIELENS_VARIANT=ml-latest-small
+    volumes:
+      - ./etl:/app
+      - ./_data_cache:/data
+    command: ["bash", "-lc", "pip install -r requirements.txt && bash run_etl.sh"]
